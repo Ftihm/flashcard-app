@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcard App</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .card {
+      width: 100%;
+      height: 300px;
+      perspective: 1000px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front,
+    .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-size: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .card-front {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+    }
+
+    .card-back {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      transform: rotateY(180deg);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .prev {
+      background: #334155;
+      color: white;
+    }
+
+    .next {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .progress {
+      opacity: 0.8;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Flashcard App</h1>
+
+    <div class="card" id="card">
+      <div class="card-inner">
+        <div class="card-front" id="question"></div>
+        <div class="card-back" id="answer"></div>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="prev" onclick="prevCard()">Previous</button>
+      <button class="next" onclick="nextCard()">Next</button>
+    </div>
+
+    <div class="progress" id="progress"></div>
+
+    <div class="hint">
+      Click the card to flip it
+    </div>
+  </div>
+
+  <script>
+    const flashcards = [
+      {
+        question: "What is HTML?",
+        answer: "HTML is the structure of a webpage."
+      },
+      {
+        question: "What is CSS?",
+        answer: "CSS controls design and appearance."
+      },
+      {
+        question: "What is JavaScript?",
+        answer: "JavaScript adds logic and interactivity."
+      },
+      {
+        question: "What does React do?",
+        answer: "React helps build modern interactive interfaces."
+      }
+    ];
+
+    let currentCard = 0;
+
+    const card = document.getElementById("card");
+    const question = document.getElementById("question");
+    const answer = document.getElementById("answer");
+    const progress = document.getElementById("progress");
+
+    function loadCard() {
+      question.textContent = flashcards[currentCard].question;
+      answer.textContent = flashcards[currentCard].answer;
+      progress.textContent = `Card ${currentCard + 1} / ${flashcards.length}`;
+
+      card.classList.remove("flipped");
+    }
+
+    card.addEventListener("click", () => {
+      card.classList.toggle("flipped");
+    });
+
+    function nextCard() {
+      currentCard++;
+
+      if (currentCard >= flashcards.length) {
+        currentCard = 0;
+      }
+
+      loadCard();
+    }
+
+    function prevCard() {
+      currentCard--;
+
+      if (currentCard < 0) {
+        currentCard = flashcards.length - 1;
+      }
+
+      loadCard();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        nextCard();
+      }
+
+      if (e.key === "ArrowLeft") {
+        prevCard();
+      }
+
+      if (e.key === " ") {
+        card.classList.toggle("flipped");
+      }
+    });
+
+    loadCard();
+  </script>
+
+</body>
+</html>
